@@ -1,5 +1,5 @@
 import express from "express";
-import { SMTPClient } from "./smtpClient.js"; // Seu arquivo
+import { SMTPClient } from "./smtpClient.js"; 
 
 const app = express();
 app.use(express.json());
@@ -19,10 +19,10 @@ app.post("/send-email", async (req, res) => {
       to,
       cc,
       bcc,
-      subject,
-      text,
-      html,
-      attachments,
+      subject: subject || "Mensagem Api",        
+      text: text || "Olá seu agendamento foi confirmado com sucesso!",                  
+      html: html || "", 
+      attachments: Array.isArray(attachments) ? attachments : [], // sempre array
     });
 
     res.json({ success: true, message: result.message });
